@@ -84,6 +84,10 @@ async function loadPokemon() {
     }
 }
 
+function mostrarMas(){
+    
+}
+
 /* ==============================================
    📝 EJERCICIO 2: CONSUMIR LA API
    ==============================================
@@ -119,20 +123,31 @@ async function loadPokemon() {
 async function fetchPokemonData(pokemonId) {
     try {
         // TODO 2.1: Hacer una petición fetch a la API
-        // PISTA: const response = await fetch(POKEAPI_BASE_URL + pokemonId);
+        const response = await fetch(POKEAPI_BASE_URL + pokemonId);
         // ¿Por qué usamos await? ¡Porque fetch() devuelve una promesa!
         
         /* ESCRIBE TU CÓDIGO AQUÍ */
         
         
         // TODO 2.2: Verificar si la respuesta es exitosa
-        // PISTA: if (!response.ok) { throw new Error(`Error HTTP: ${response.status}`); }
+        if (!response.ok) { throw new Error(`Error HTTP: ${response.status}`); }
         
         /* ESCRIBE TU CÓDIGO AQUÍ */
         
         
         // TODO 2.3: Convertir la respuesta a JSON
-        // PISTA: const pokemonData = await response.json();
+        const pokemonData = await response.json();
+        console.log('return:', {
+            id: pokemonData.id,
+            name: pokemonData.name,
+            height: pokemonData.height,
+            weight: pokemonData.weight,
+            types: pokemonData.types.map(type => type.type.name),
+            sprite: pokemonData.sprites.other['official-artwork'].front_default || pokemonDtaa.sprites.front_default,
+            attack: pokemonData.stats[1].base_stat,
+            defense: pokemonData.stats[2].base_stat,
+            speed: pokemonData.stats[5].base_stat
+        });
         // ¿Por qué usamos await? ¡Porque .json() también devuelve una promesa!
         
         /* ESCRIBE TU CÓDIGO AQUÍ */
@@ -145,12 +160,15 @@ async function fetchPokemonData(pokemonId) {
         
         /* ESCRIBE TU CÓDIGO AQUÍ */
         return {
-            // id: ?,
-            // name: ?,
-            // height: ?,
-            // weight: ?,
-            // types: ?,
-            // sprite: ?
+            id: pokemonData.id,
+            name: pokemonData.name,
+            height: pokemonData.height,
+            weight: pokemonData.weight,
+            types: pokemonData.types.map(type => type.type.name),
+            sprite: pokemonData.sprites.other['official-artwork'].front_default || pokemonDtaa.sprites.front_default,
+            attack: pokemonData.stats[1].base_stat,
+            defense: pokemonData.stats[2].base_stat,
+            speed: pokemonData.stats[5].base_stat
         };
         
     } catch (error) {
@@ -173,7 +191,7 @@ async function fetchPokemonData(pokemonId) {
 
 function renderPokemonCards(pokemonList) {
     // TODO 3.1: Limpiar el contenedor
-    // PISTA: pokemonContainer.innerHTML = '';
+    pokemonContainer.innerHTML = '';
     
     /* ESCRIBE TU CÓDIGO AQUÍ */
     
@@ -183,7 +201,10 @@ function renderPokemonCards(pokemonList) {
     // Dentro del forEach, usa createPokemonCard() y appendChild()
     
     /* ESCRIBE TU CÓDIGO AQUÍ */
-    
+    pokemonList.forEach(element => {
+        const card = createPokemonCard(element)
+        pokemonContainer.appendChild(card)
+    });
     
 }
 
@@ -227,6 +248,21 @@ function createPokemonCard(pokemon) {
             <div class="stat">
                 <div class="stat-label">Peso</div>
                 <div class="stat-value">${weightInKg}kg</div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">Ataque</div>
+                <div class="stat-value">${pokemon.attack}</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Defensa</div>
+                <div class="stat-value">${pokemon.defense}</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Velocidad</div>
+                <div class="stat-value">${pokemon.speed}</div>
             </div>
         </div>
         
